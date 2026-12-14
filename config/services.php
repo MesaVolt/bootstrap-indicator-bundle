@@ -16,8 +16,6 @@ return function (ContainerConfigurator $container): void {
 
     $services->set('mesavolt-bootstrap-indicator-collector')
         ->class(BootstrapIndicatorCollector::class)
-        ->tag('data_collector', [
-            'id' => BootstrapIndicatorCollector::NAME,
-        ])
+        ->tag('data_collector')
     ;
 };
