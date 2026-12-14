@@ -118,7 +118,7 @@
             } else if (designVersion === '>= 6.2') {
                 isSymfonyErrorPage = getComputedStyle(document.documentElement).getPropertyValue('--exception-title-color');
             } else {
-                isSymfonyErrorPage = document.querySelector('header')?.innerText.toLowerCase().match(/symfony\s+exception/gi).length !== 0;
+                isSymfonyErrorPage = document.querySelector('header')?.innerText.toLowerCase().match(/symfony\s+exception/gi)?.length ?? 0 !== 0;
             }
 
             // Symfony's default exception page has no Bootstrap, so this bundle's indicator is useless: do not activate it
